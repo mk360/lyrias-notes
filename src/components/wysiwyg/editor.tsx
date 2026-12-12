@@ -11,6 +11,7 @@ import { MoveChipNode, setMoveResolver } from './nodes/move-chip-node'
 import { WYSIWYGToolbar } from './toolbar'
 import { useApp } from '@/context/AppContext'
 import { FLATTENED_MOVES } from '@/lib/moves'
+import { CHARACTERS } from '@/lib/characters'
 
 interface NotesEditorProps {
   content: object
@@ -42,8 +43,10 @@ export const NotesEditor = forwardRef<NotesEditorHandle, NotesEditorProps>(funct
   useEffect(() => {
     setMoveResolver((charId, moveId) => {
       const move = FLATTENED_MOVES[moveId];
+      const char = CHARACTERS.find((i) => i.id === charId);
+      console.log(charId);
       if (!move) return moveId
-      return move.input
+      return `${move.input} (${char?.name})`
     })
   }, [])
 
@@ -94,7 +97,7 @@ export const NotesEditor = forwardRef<NotesEditorHandle, NotesEditorProps>(funct
     editor.chain().focus().insertContent(" ").insertContent({
       type: 'moveChip',
       attrs: { characterId, moveId },
-    }).insertContent(" ").run()
+    }).insertContent("       ").run()
   }, [editor])
 
   useImperativeHandle(ref, () => ({
