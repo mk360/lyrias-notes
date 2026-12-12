@@ -12,6 +12,7 @@ import { WYSIWYGToolbar } from './toolbar'
 import { useApp } from '@/context/AppContext'
 import { FLATTENED_MOVES } from '@/lib/moves'
 import { CHARACTERS } from '@/lib/characters'
+import { Move } from '@/lib/types'
 
 interface NotesEditorProps {
   content: object
@@ -25,7 +26,7 @@ interface NotesEditorProps {
 }
 
 export interface NotesEditorHandle {
-  insertMoveChipAtCursor: (characterId: string, moveId: string) => void
+  insertMoveChipAtCursor: (move: Move) => void
 }
 
 
@@ -92,11 +93,11 @@ export const NotesEditor = forwardRef<NotesEditorHandle, NotesEditorProps>(funct
     }
   }, [content])  // eslint-disable-line
 
-  const insertMoveChipAtCursor = useCallback((characterId: string, moveId: string) => {
+  const insertMoveChipAtCursor = useCallback((move: Move) => {
     if (!editor) return
     editor.chain().focus().insertContent(" ").insertContent({
       type: 'moveChip',
-      attrs: { characterId, moveId },
+      attrs: { moveId: move.id },
     }).insertContent("       ").run()
   }, [editor])
 

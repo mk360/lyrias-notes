@@ -20,9 +20,8 @@ interface MoveChipNodeViewProps {
 }
 
 function MoveChipNodeView({ node, deleteNode, selected }: MoveChipNodeViewProps) {
-  const { characterId, moveId } = node.attrs
-  const label = moveResolver?.(characterId, moveId) ?? moveId
-
+  const { moveId } = node.attrs
+  const [char, move_input] = moveId.split("-");
   return (
     <NodeViewWrapper
       as="span"
@@ -47,7 +46,7 @@ function MoveChipNodeView({ node, deleteNode, selected }: MoveChipNodeViewProps)
         }}
         title="Click ✕ to remove"
       >
-        {label}
+        {move_input} ({char})
         <button
           type="button"
           onClick={deleteNode}

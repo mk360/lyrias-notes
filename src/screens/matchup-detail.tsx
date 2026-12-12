@@ -43,7 +43,7 @@ export function MatchupDetail({ readOnly = false }: { readOnly?: boolean }) {
 
   function handleMoveClick(move: Move) {
     if (editorRef.current?.insertMoveChipAtCursor) {
-      editorRef.current.insertMoveChipAtCursor(move.characterId, move.input)
+      editorRef.current.insertMoveChipAtCursor(move)
     }
   }
 
